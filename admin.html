@@ -34,10 +34,12 @@
     <div><label class="form-label" for="resumo">Resumo (aparece no cartão)</label><input id="resumo" class="form-control" maxlength="250"></div>
     <div><label class="form-label" for="texto">Texto completo</label><textarea id="texto" class="form-control" rows="8"></textarea></div>
     <div><label class="form-label" for="etiquetas">Etiquetas (separadas por vírgula)</label><input id="etiquetas" class="form-control" placeholder="Fundamental II, Fontes"></div>
-    <div><label class="form-label" for="fotos">Fotos (pode escolher várias)</label><input id="fotos" type="file" class="form-control" accept="image/*" multiple></div>
+    <div><label class="form-label" for="fotos">Fotos novas (pode escolher várias; ao editar, elas são somadas às atuais)</label><input id="fotos" type="file" class="form-control" accept="image/*" multiple></div>
     <div><label class="form-label" for="pdf">Arquivo PDF (opcional, bom para artigos)</label><input id="pdf" type="file" class="form-control" accept="application/pdf"></div>
     <div><label class="form-label" for="link">Ou um link externo (opcional)</label><input id="link" type="url" class="form-control" placeholder="https://"></div>
+    <div id="imgsAtuais" class="d-flex flex-wrap gap-3"></div>
     <button id="publicar" class="btn btn-vinho">Publicar</button>
+    <button id="cancelar" type="button" class="btn btn-tinta" hidden>Cancelar edição</button>
     <p id="msg" class="mb-0" role="status"></p>
   </form>
   <h2 class="h4 mt-5">Postagens publicadas</h2>
@@ -56,16 +58,26 @@ async function estado(){const {data}=await db.auth.getSession();const on=!!data.
 $('fLogin').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('senha').value});$('msgLogin').textContent=error?'E-mail ou senha incorretos.':'';if(!error)estado();};
 $('sair').onclick=async()=>{await db.auth.signOut();estado();};
 async function envia(f){const nome=Date.now()+'-'+Math.random().toString(36).slice(2,7)+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await db.storage.from('imagens').upload(nome,f);if(error)throw error;return db.storage.from('imagens').getPublicUrl(nome).data.publicUrl;}
+let edit=null,cache=[],manter=[];
+function mostraImgs(){$('imgsAtuais').innerHTML=manter.map((u,i)=>'<div class="text-center"><img src="'+esc(u)+'" alt="" style="width:80px;height:60px;object-fit:cover"><br><button type="button" class="btn btn-sm btn-tinta mt-1" data-rm="'+i+'">Remover</button></div>').join('');}
+$('imgsAtuais').onclick=e=>{const i=e.target.dataset.rm;if(i!==undefined){manter.splice(Number(i),1);mostraImgs();}};
+function fimEdicao(){edit=null;manter=[];$('fPost').reset();mostraImgs();$('publicar').textContent='Publicar';$('cancelar').hidden=true;}
+$('cancelar').onclick=()=>{fimEdicao();$('msg').textContent='';};
 $('fPost').onsubmit=async e=>{e.preventDefault();const b=$('publicar');b.disabled=true;$('msg').textContent='Enviando...';
- try{const imagens=[];for(const f of $('fotos').files)imagens.push(await envia(f));
+ try{const novas=[];for(const f of $('fotos').files)novas.push(await envia(f));
   let link=$('link').value.trim()||null;const pdf=$('pdf').files[0];if(pdf)link=await envia(pdf);
-  const {error}=await db.from('posts').insert({categoria:$('categoria').value,titulo:$('titulo').value.trim(),resumo:$('resumo').value.trim(),texto:$('texto').value.trim(),etiquetas:$('etiquetas').value.split(',').map(s=>s.trim()).filter(Boolean),imagens,link});
-  if(error)throw error;e.target.reset();$('msg').textContent='Publicado!';listar();
+  const obj={categoria:$('categoria').value,titulo:$('titulo').value.trim(),resumo:$('resumo').value.trim(),texto:$('texto').value.trim(),etiquetas:$('etiquetas').value.split(',').map(s=>s.trim()).filter(Boolean),imagens:[...manter,...novas],link};
+  const {error}=edit?await db.from('posts').update(obj).eq('id',edit.id):await db.from('posts').insert(obj);
+  if(error)throw error;$('msg').textContent=edit?'Alterações salvas!':'Publicado!';fimEdicao();listar();
  }catch(err){$('msg').textContent='Erro: '+err.message;}
  b.disabled=false;};
-async function listar(){const {data}=await db.from('posts').select('id,titulo,categoria').order('created_at',{ascending:false});
- $('posts').innerHTML=data&&data.length?data.map(p=>'<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>'+esc(p.titulo)+' <small class="text-muted">('+NOMES[p.categoria]+')</small></span><button class="btn btn-sm btn-tinta" data-id="'+esc(p.id)+'">Excluir</button></li>').join(''):'<li class="list-group-item">Nenhuma postagem ainda.</li>';}
-$('posts').onclick=async e=>{const id=e.target.dataset.id;if(id&&confirm('Excluir esta postagem?')){await db.from('posts').delete().eq('id',id);listar();}};
+async function listar(){const {data}=await db.from('posts').select('*').order('created_at',{ascending:false});cache=data||[];
+ $('posts').innerHTML=cache.length?cache.map(p=>'<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>'+esc(p.titulo)+' <small class="text-muted">('+NOMES[p.categoria]+')</small></span><span class="d-flex gap-2"><button class="btn btn-sm btn-vinho" data-ed="'+esc(p.id)+'">Editar</button><button class="btn btn-sm btn-tinta" data-id="'+esc(p.id)+'">Excluir</button></span></li>').join(''):'<li class="list-group-item">Nenhuma postagem ainda.</li>';}
+$('posts').onclick=async e=>{const id=e.target.dataset.id,ed=e.target.dataset.ed;
+ if(id&&confirm('Excluir esta postagem?')){await db.from('posts').delete().eq('id',id);if(edit&&edit.id===id)fimEdicao();listar();}
+ if(ed){const p=cache.find(x=>x.id===ed);if(!p)return;edit=p;manter=[...(p.imagens||[])];
+  $('categoria').value=p.categoria;$('titulo').value=p.titulo||'';$('resumo').value=p.resumo||'';$('texto').value=p.texto||'';$('etiquetas').value=(p.etiquetas||[]).join(', ');$('link').value=p.link||'';$('fotos').value='';$('pdf').value='';
+  mostraImgs();$('publicar').textContent='Salvar alterações';$('cancelar').hidden=false;$('msg').textContent='Editando: '+p.titulo;$('fPost').scrollIntoView({behavior:'smooth'});}};
 estado();
 </script>
 </body>
