@@ -69,3 +69,8 @@ O site pode ser hospedado em GitHub Pages ou em outro serviço de hospedagem est
 - A chave usada no navegador deve ser somente a chave pública do Supabase.
 - Restrinja operações administrativas por autenticação e políticas RLS no banco e no Storage.
 - Revise os links de contato e os dados publicados antes de disponibilizar o site.
+
+---
+
+<p align="center"><img src="assets/bebop-space-cowboy.svg" width="520" alt="Pixel art: homenagem a Cowboy Bebop — see you, space cowboy"></p>
+<p align="center"><sub>Um pequeno aceno a <em>Cowboy Bebop</em> — minha trilha sonora para construir coisas entre uma sessão e outra.</sub></p>
