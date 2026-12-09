@@ -74,3 +74,8 @@ O site pode ser hospedado em GitHub Pages ou em outro serviço de hospedagem est
 
 <p align="center"><img src="assets/bebop-space-cowboy.svg" width="520" alt="Pixel art: homenagem a Cowboy Bebop — see you, space cowboy"></p>
 <p align="center"><sub>Um pequeno aceno a <em>Cowboy Bebop</em> — minha trilha sonora para construir coisas entre uma sessão e outra.</sub></p>
+
+---
+
+<p align="center"><img src="assets/bebop-space-cowboy.svg" width="520" alt="Arte pixel art inspirada em Cowboy Bebop"></p>
+<p align="center"><sub>Um pequeno aceno a <em>Cowboy Bebop</em> — see you, space cowboy.</sub></p>
