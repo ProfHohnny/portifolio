@@ -8,10 +8,10 @@ const el = document.getElementById('lista');
 let posts = [];
 
 async function carregar() {
-  if (!db) { el.innerHTML = vazio('Nenhuma postagem publicada ainda.'); return; }
+  if (!db) { el.innerHTML = vazio('Ainda não tem nada publicado por aqui. Volta daqui a pouco.'); return; }
   const { data, error } = await db.from('posts').select('*').eq('categoria', el.dataset.categoria).order('created_at', { ascending: false });
-  if (error) { el.innerHTML = vazio('Não foi possível carregar as postagens agora.'); return; }
-  if (!data.length) { el.innerHTML = vazio('Nenhuma postagem publicada ainda.'); return; }
+  if (error) { el.innerHTML = vazio('Não consegui carregar agora. Tenta de novo em instantes.'); return; }
+  if (!data.length) { el.innerHTML = vazio('Ainda não tem nada publicado por aqui. Volta daqui a pouco.'); return; }
   posts = data;
   el.innerHTML = data.map((p, i) => `
     <div class="col-md-6 col-lg-4"><article class="card ficha h-100">
@@ -21,7 +21,7 @@ async function carregar() {
         <h3 class="mt-1">${esc(p.titulo)}</h3>
         <p>${esc(p.resumo)}</p>
         <div class="mb-3">${(p.etiquetas || []).map(t => `<span class="etiqueta">${esc(t)}</span>`).join('')}</div>
-        <a href="#" class="mt-auto stretched-link" data-i="${i}">Abrir</a>
+        <a href="#" class="mt-auto stretched-link" data-i="${i}">Abrir e ler</a>
       </div></article></div>`).join('');
 }
 
@@ -31,7 +31,7 @@ el.addEventListener('click', e => {
   e.preventDefault();
   const p = posts[a.dataset.i];
   document.getElementById('mTitulo').textContent = p.titulo;
-  const link = /^https?:\/\//.test(p.link || '') ? `<a class="btn btn-vinho mt-3" href="${esc(p.link)}" target="_blank" rel="noopener">Abrir arquivo ou link</a>` : '';
+  const link = /^https?:\/\//.test(p.link || '') ? `<a class="btn btn-vinho mt-3" href="${esc(p.link)}" target="_blank" rel="noopener">Abrir o arquivo ou o link</a>` : '';
   document.getElementById('mCorpo').innerHTML =
     `<small class="text-muted">${fmt(p.created_at)}</small>` +
     (p.imagens || []).map(u => `<img class="img-fluid d-block my-3" src="${esc(u)}" alt="">`).join('') +

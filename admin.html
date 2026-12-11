@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Painel | Hohnny Barreto</title>
-<link rel="icon" href="img/emblema-hb.png">
+<link rel="icon" href="img/emblema-hb.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -31,18 +31,18 @@
     <div><label class="form-label" for="categoria">Onde publicar</label>
       <select id="categoria" class="form-select"><option value="sala">Sala de aula</option><option value="tecnologia">Tecnologia</option><option value="artigos">Artigos</option></select></div>
     <div><label class="form-label" for="titulo">Título</label><input id="titulo" class="form-control" required maxlength="150"></div>
-    <div><label class="form-label" for="resumo">Resumo (aparece no cartão)</label><input id="resumo" class="form-control" maxlength="250"></div>
+    <div><label class="form-label" for="resumo">Resumo (é o que aparece no cartão)</label><input id="resumo" class="form-control" maxlength="250"></div>
     <div><label class="form-label" for="texto">Texto completo</label><textarea id="texto" class="form-control" rows="8"></textarea></div>
     <div><label class="form-label" for="etiquetas">Etiquetas (separadas por vírgula)</label><input id="etiquetas" class="form-control" placeholder="Fundamental II, Fontes"></div>
-    <div><label class="form-label" for="fotos">Fotos novas (pode escolher várias; ao editar, elas são somadas às atuais)</label><input id="fotos" type="file" class="form-control" accept="image/*" multiple></div>
-    <div><label class="form-label" for="pdf">Arquivo PDF (opcional, bom para artigos)</label><input id="pdf" type="file" class="form-control" accept="application/pdf"></div>
-    <div><label class="form-label" for="link">Ou um link externo (opcional)</label><input id="link" type="url" class="form-control" placeholder="https://"></div>
+    <div><label class="form-label" for="fotos">Fotos (pode mandar várias; editando, elas entram junto com as que já estão)</label><input id="fotos" type="file" class="form-control" accept="image/*" multiple></div>
+    <div><label class="form-label" for="pdf">Arquivo PDF (opcional, cai bem nos artigos)</label><input id="pdf" type="file" class="form-control" accept="application/pdf"></div>
+    <div><label class="form-label" for="link">Link externo (opcional)</label><input id="link" type="url" class="form-control" placeholder="https://"></div>
     <div id="imgsAtuais" class="d-flex flex-wrap gap-3"></div>
     <button id="publicar" class="btn btn-vinho">Publicar</button>
     <button id="cancelar" type="button" class="btn btn-tinta" hidden>Cancelar edição</button>
     <p id="msg" class="mb-0" role="status"></p>
   </form>
-  <h2 class="h4 mt-5">Postagens publicadas</h2>
+  <h2 class="h4 mt-5">Postagens no ar</h2>
   <ul id="posts" class="list-group"></ul>
 </section>
 </main>
@@ -52,10 +52,10 @@
 const cfg=window.SITE_CONFIG,$=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NOMES={sala:'Sala de aula',tecnologia:'Tecnologia',artigos:'Artigos'};
-if(!cfg.url||cfg.url.startsWith('COLE')){document.querySelector('main').insertAdjacentHTML('beforeend','<p class="vazio">Painel ainda não configurado. Siga o SETUP.md e preencha o arquivo js/config.js.</p>');throw new Error('Supabase não configurado');}
+if(!cfg.url||cfg.url.startsWith('COLE')){document.querySelector('main').insertAdjacentHTML('beforeend','<p class="vazio">O painel ainda não foi configurado. Dá uma olhada no SETUP.md e preenche o js/config.js.</p>');throw new Error('Supabase não configurado');}
 const db=supabase.createClient(cfg.url,cfg.key);
 async function estado(){const {data}=await db.auth.getSession();const on=!!data.session;$('login').hidden=on;$('painel').hidden=!on;if(on)listar();}
-$('fLogin').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('senha').value});$('msgLogin').textContent=error?'E-mail ou senha incorretos.':'';if(!error)estado();};
+$('fLogin').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('senha').value});$('msgLogin').textContent=error?'Esse e-mail e essa senha não bateram.':'';if(!error)estado();};
 $('sair').onclick=async()=>{await db.auth.signOut();estado();};
 async function envia(f){const nome=Date.now()+'-'+Math.random().toString(36).slice(2,7)+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await db.storage.from('imagens').upload(nome,f);if(error)throw error;return db.storage.from('imagens').getPublicUrl(nome).data.publicUrl;}
 let edit=null,cache=[],manter=[];
@@ -68,16 +68,16 @@ $('fPost').onsubmit=async e=>{e.preventDefault();const b=$('publicar');b.disable
   let link=$('link').value.trim()||null;const pdf=$('pdf').files[0];if(pdf)link=await envia(pdf);
   const obj={categoria:$('categoria').value,titulo:$('titulo').value.trim(),resumo:$('resumo').value.trim(),texto:$('texto').value.trim(),etiquetas:$('etiquetas').value.split(',').map(s=>s.trim()).filter(Boolean),imagens:[...manter,...novas],link};
   const {error}=edit?await db.from('posts').update(obj).eq('id',edit.id):await db.from('posts').insert(obj);
-  if(error)throw error;$('msg').textContent=edit?'Alterações salvas!':'Publicado!';fimEdicao();listar();
+  if(error)throw error;$('msg').textContent=edit?'Pronto, alterações salvas.':'Publicado. Já está no ar.';fimEdicao();listar();
  }catch(err){$('msg').textContent='Erro: '+err.message;}
  b.disabled=false;};
 async function listar(){const {data}=await db.from('posts').select('*').order('created_at',{ascending:false});cache=data||[];
- $('posts').innerHTML=cache.length?cache.map(p=>'<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>'+esc(p.titulo)+' <small class="text-muted">('+NOMES[p.categoria]+')</small></span><span class="d-flex gap-2"><button class="btn btn-sm btn-vinho" data-ed="'+esc(p.id)+'">Editar</button><button class="btn btn-sm btn-tinta" data-id="'+esc(p.id)+'">Excluir</button></span></li>').join(''):'<li class="list-group-item">Nenhuma postagem ainda.</li>';}
+ $('posts').innerHTML=cache.length?cache.map(p=>'<li class="list-group-item d-flex justify-content-between align-items-center gap-2"><span>'+esc(p.titulo)+' <small class="text-muted">('+NOMES[p.categoria]+')</small></span><span class="d-flex gap-2"><button class="btn btn-sm btn-vinho" data-ed="'+esc(p.id)+'">Editar</button><button class="btn btn-sm btn-tinta" data-id="'+esc(p.id)+'">Excluir</button></span></li>').join(''):'<li class="list-group-item">Nenhuma postagem por aqui ainda.</li>';}
 $('posts').onclick=async e=>{const id=e.target.dataset.id,ed=e.target.dataset.ed;
- if(id&&confirm('Excluir esta postagem?')){await db.from('posts').delete().eq('id',id);if(edit&&edit.id===id)fimEdicao();listar();}
+ if(id&&confirm('Excluir esta postagem de vez?')){await db.from('posts').delete().eq('id',id);if(edit&&edit.id===id)fimEdicao();listar();}
  if(ed){const p=cache.find(x=>x.id===ed);if(!p)return;edit=p;manter=[...(p.imagens||[])];
   $('categoria').value=p.categoria;$('titulo').value=p.titulo||'';$('resumo').value=p.resumo||'';$('texto').value=p.texto||'';$('etiquetas').value=(p.etiquetas||[]).join(', ');$('link').value=p.link||'';$('fotos').value='';$('pdf').value='';
-  mostraImgs();$('publicar').textContent='Salvar alterações';$('cancelar').hidden=false;$('msg').textContent='Editando: '+p.titulo;$('fPost').scrollIntoView({behavior:'smooth'});}};
+  mostraImgs();$('publicar').textContent='Salvar alterações';$('cancelar').hidden=false;$('msg').textContent='Editando agora: '+p.titulo;$('fPost').scrollIntoView({behavior:'smooth'});}};
 estado();
 </script>
 </body>
