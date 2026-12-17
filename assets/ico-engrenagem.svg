@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" style="color:#c39a3b" role="img" aria-label="ico-engrenagem">
+<defs>
+<linearGradient id="grad-metal" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="currentColor" stop-opacity=".55"/>
+  <stop offset=".38" stop-color="currentColor" stop-opacity="1"/>
+  <stop offset=".52" stop-color="#fff8e6" stop-opacity=".38"/>
+  <stop offset=".66" stop-color="currentColor" stop-opacity="1"/>
+  <stop offset="1" stop-color="currentColor" stop-opacity=".5"/>
+</linearGradient>
+<radialGradient id="grad-centro" cx=".38" cy=".34" r=".85">
+  <stop offset="0" stop-color="#fff8e6" stop-opacity=".9"/>
+  <stop offset=".45" stop-color="currentColor" stop-opacity="1"/>
+  <stop offset="1" stop-color="currentColor" stop-opacity=".55"/>
+</radialGradient>
+<filter id="tinta-aspera" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/>
+</filter></defs>
+<path d="M40.58 15.85L42.88 6.31L53.12 6.31L55.42 15.85L65.49 20.01L73.86 14.90L81.10 22.14L75.99 30.51L80.15 40.58L89.69 42.88L89.69 53.12L80.15 55.42L75.99 65.49L81.10 73.86L73.86 81.10L65.49 75.99L55.42 80.15L53.12 89.69L42.88 89.69L40.58 80.15L30.51 75.99L22.14 81.10L14.90 73.86L20.01 65.49L15.85 55.42L6.31 53.12L6.31 42.88L15.85 40.58L20.01 30.51L14.90 22.14L22.14 14.90L30.51 20.01Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="48" cy="48" r="26" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+<circle cx="48" cy="48" r="15" fill="url(#grad-metal)" stroke="currentColor" stroke-width="2.2"/>
+<circle cx="62.50" cy="33.50" r="4.6" fill="#0d100c" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="62.50" cy="62.50" r="4.6" fill="#0d100c" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="33.50" cy="62.50" r="4.6" fill="#0d100c" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="33.50" cy="33.50" r="4.6" fill="#0d100c" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="48" cy="48" r="6" fill="#0d100c" stroke="currentColor" stroke-width="2.2"/>
+<path d="M48 33a15 15 0 0 1 13 7.5" fill="none" stroke="#fff8e6" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+</svg>

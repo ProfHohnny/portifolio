@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="color:#c39a3b" role="img" aria-label="lua-1">
+<defs>
+<linearGradient id="grad-metal" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="currentColor" stop-opacity=".55"/>
+  <stop offset=".38" stop-color="currentColor" stop-opacity="1"/>
+  <stop offset=".52" stop-color="#fff8e6" stop-opacity=".38"/>
+  <stop offset=".66" stop-color="currentColor" stop-opacity="1"/>
+  <stop offset="1" stop-color="currentColor" stop-opacity=".5"/>
+</linearGradient>
+<radialGradient id="grad-centro" cx=".38" cy=".34" r=".85">
+  <stop offset="0" stop-color="#fff8e6" stop-opacity=".9"/>
+  <stop offset=".45" stop-color="currentColor" stop-opacity="1"/>
+  <stop offset="1" stop-color="currentColor" stop-opacity=".55"/>
+</radialGradient>
+<filter id="tinta-aspera" x="-5%" y="-5%" width="110%" height="110%">
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="7" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/>
+</filter></defs>
+<defs><clipPath id="clip-lua-1"><path d="M24 5a19 19 0 0 1 0 38a9.0 19 0 0 0 0 -38Z"/></clipPath></defs>
+<circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"/>
+<g clip-path="url(#clip-lua-1)">
+<path d="M24 5a19 19 0 0 1 0 38a9.0 19 0 0 0 0 -38Z" fill="url(#grad-metal)" stroke="currentColor" stroke-width="1.2"/>
+<circle cx="30" cy="17" r="3.4" fill="#0d100c" opacity=".16"/>
+<path d="M26.6 17a3.4 3.4 0 0 1 6.8 0" fill="none" stroke="#0d100c" stroke-width=".8" opacity=".25"/>
+<circle cx="36" cy="27" r="2.4" fill="#0d100c" opacity=".16"/>
+<path d="M33.6 27a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#0d100c" stroke-width=".8" opacity=".25"/>
+<circle cx="27" cy="32" r="2.0" fill="#0d100c" opacity=".16"/>
+<path d="M25.0 32a2.0 2.0 0 0 1 4.0 0" fill="none" stroke="#0d100c" stroke-width=".8" opacity=".25"/>
+<circle cx="33" cy="12" r="1.6" fill="#0d100c" opacity=".16"/>
+<path d="M31.4 12a1.6 1.6 0 0 1 3.2 0" fill="none" stroke="#0d100c" stroke-width=".8" opacity=".25"/>
+<circle cx="20" cy="14" r="2.6" fill="#0d100c" opacity=".16"/>
+<path d="M17.4 14a2.6 2.6 0 0 1 5.2 0" fill="none" stroke="#0d100c" stroke-width=".8" opacity=".25"/>
+<circle cx="15" cy="26" r="3.0" fill="#0d100c" opacity=".16"/>
+<path d="M12.0 26a3.0 3.0 0 0 1 6.0 0" fill="none" stroke="#0d100c" stroke-width=".8" opacity=".25"/>
+<circle cx="22" cy="36" r="1.8" fill="#0d100c" opacity=".16"/>
+<path d="M20.2 36a1.8 1.8 0 0 1 3.6 0" fill="none" stroke="#0d100c" stroke-width=".8" opacity=".25"/>
+</g>
+<path d="M24 5a19 19 0 0 1 0 38a9.0 19 0 0 0 0 -38Z" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".8"/>
+</svg>
